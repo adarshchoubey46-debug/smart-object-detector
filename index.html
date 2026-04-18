@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Object Interaction Dashboard</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- TensorFlow.js & COCO-SSD -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Top Status Bar -->
+    <header class="status-bar glass">
+        <div class="status-item">
+            <div class="indicator" id="webcam-indicator"></div>
+            <span>Webcam: <span id="webcam-status">Waiting for permission...</span></span>
+        </div>
+        <div class="status-item">
+            <div class="indicator" id="model-indicator"></div>
+            <span>Model: <span id="model-status">Loading COCO-SSD...</span></span>
+        </div>
+        <div class="status-item flex-grow">
+            <span>Objects: <span id="detected-list">None</span></span>
+        </div>
+        <div class="status-item">
+            <span>FPS: <span id="fps-counter">0</span></span>
+        </div>
+        <div class="controls">
+            <button id="toggle-pause" class="glass-btn">Pause Detection</button>
+            <button id="toggle-boxes" class="glass-btn active">Hide Boxes</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-container">
+        <!-- Left Side: Detection History -->
+        <aside class="sidebar left-sidebar glass">
+            <h2 class="sidebar-title">Detection History</h2>
+            <ul id="history-list" class="history-list">
+                <!-- History items injected here -->
+            </ul>
+        </aside>
+
+        <!-- Center: Camera Feed & Bounding Boxes -->
+        <div class="camera-container">
+            <!-- Loading Screen for Video -->
+            <div id="loading-overlay" class="loading-overlay glass">
+                <div class="spinner"></div>
+                <h2 id="loading-text">Initializing System...</h2>
+            </div>
+            
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="detection-canvas"></canvas>
+        </div>
+
+        <!-- Right Side: Action Cards -->
+        <aside class="sidebar right-sidebar" id="action-panels">
+            <!-- Cards will be injected/toggled via JS -->
+            
+            <div class="action-card glass hidden" id="card-person">
+                <div class="card-icon pulse-green">👤</div>
+                <div class="card-content">
+                    <h3>User Present</h3>
+                    <p>System active and monitoring.</p>
+                </div>
+            </div>
+
+            <div class="action-card glass hidden" id="card-cell phone">
+                <div class="card-icon pulse-orange">📱</div>
+                <div class="card-content">
+                    <h3>Distraction Alert</h3>
+                    <p>Put the phone away and focus!</p>
+                </div>
+            </div>
+
+            <div class="action-card glass hidden" id="card-bottle">
+                <div class="card-icon pulse-blue">💧</div>
+                <div class="card-content">
+                    <h3>Hydration Reminder</h3>
+                    <p>Good time for a sip of water.</p>
+                </div>
+            </div>
+
+            <div class="action-card glass hidden" id="card-laptop">
+                <div class="card-icon pulse-cyan">💻</div>
+                <div class="card-content">
+                    <h3>Coding Mode</h3>
+                    <p>IDE environments optimized.</p>
+                </div>
+            </div>
+
+            <div class="action-card glass hidden" id="card-book">
+                <div class="card-icon pulse-purple">📖</div>
+                <div class="card-content">
+                    <h3>Study Mode</h3>
+                    <p>Timer started. Focus session active.</p>
+                </div>
+            </div>
+
+            <div class="action-card glass hidden" id="card-cup">
+                <div class="card-icon pulse-yellow">☕</div>
+                <div class="card-content">
+                    <h3>Break Reminder</h3>
+                    <p>Enjoy your drink. Take a short break.</p>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
