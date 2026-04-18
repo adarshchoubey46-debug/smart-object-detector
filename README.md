@@ -1,7 +1,7 @@
 Smart Object Detector 🤖
 🚀 Live Demo
 
-https://yourusername.github.io/smart-object-detector/
+https://adarshchoubey46-debug.github.io/smart-object-detector/
 
 💻 Tech Stack
 HTML
